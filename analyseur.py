@@ -1,3 +1,4 @@
+from rapport import enregistrer_rapport
 import sys
 from urllib.parse import urlparse
 
@@ -43,6 +44,8 @@ def analyser(adresse):
 
 
 def afficher(hote, verifications, lettre, score):
+    chemin = enregistrer_rapport(hote, verifications, lettre, score)
+    console.print(f"Rapport HTML : [bold]{escape(str(chemin))}[/]")
     table = Table(title=f"Analyse de {hote}")
     for colonne in ("Catégorie", "Vérification", "Statut", "Détail"):
         table.add_column(colonne)
